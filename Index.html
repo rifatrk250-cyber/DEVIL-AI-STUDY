@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b0a">
+  <title>DEVIL AI STUDY</title>
+  <link rel="stylesheet" href="Style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <div class="logo">D</div>
+    <h1>DEVIL <span>AI STUDY</span></h1>
+    <p>আপনার পড়াশোনা ও সৃজনশীলতার স্মার্ট AI সহকারী।</p>
+    <button id="googleLoginBtn" class="google-btn">
+      <span>G</span> Continue with Google
+    </button>
+    <small>একটি অ্যাকাউন্টে একটি সক্রিয় ডিভাইস।</small>
+  </div>
+</div>
+
+<div id="app" class="app hidden">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-icon">D</div>
+      <div><b>DEVIL AI</b><small>STUDY PLATFORM</small></div>
+    </div>
+
+    <nav>
+      <p class="nav-label">MAIN MENU</p>
+      <button class="nav-item active" data-page="dashboard">⌂ Dashboard</button>
+      <button class="nav-item" data-page="chat">✦ AI Chat</button>
+      <button class="nav-item" data-page="coding">⌘ AI Coding</button>
+      <button class="nav-item" data-page="scan">▧ Image Scan</button>
+
+      <p class="nav-label">COMMUNITY</p>
+      <button class="nav-item" data-page="leaderboard">♛ Leaderboard</button>
+      <button class="nav-item" data-page="live">◉ Live Updates</button>
+
+      <p class="nav-label">ACCOUNT</p>
+      <button class="nav-item" data-page="profile">◎ Profile</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="status-dot"></div>
+      <span>AI SYSTEM ONLINE</span>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button id="menuToggle" class="menu-btn">☰</button>
+      <div>
+        <h2 id="pageTitle">Dashboard</h2>
+        <small>Welcome to DEVIL AI STUDY</small>
+      </div>
+      <div class="top-user">
+        <img id="topAvatar" src="https://placehold.co/45x45" alt="Profile">
+      </div>
+    </header>
+
+    <section class="page active" id="dashboard">
+      <div class="hero">
+        <span class="tag">✦ NEXT GENERATION AI</span>
+        <h1>Learn Smarter.<br><span>Build Faster.</span></h1>
+        <p>পড়াশোনা, কোডিং এবং জ্ঞান অর্জনের নতুন অভিজ্ঞতা শুরু করুন DEVIL AI-এর সঙ্গে।</p>
+        <button class="primary-btn" data-open="chat">Start Learning →</button>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card"><small>QUESTIONS</small><h2 id="totalQuestions">0</h2><span>AI Chat</span></div>
+        <div class="stat-card"><small>CODE PROJECTS</small><h2 id="totalCodes">0</h2><span>AI Coding</span></div>
+        <div class="stat-card"><small>IMAGE SCANS</small><h2 id="totalScans">0</h2><span>AI Scanner</span></div>
+        <div class="stat-card"><small>YOUR RANK</small><h2 id="userRank">—</h2><span>Leaderboard</span></div>
+      </div>
+
+      <h3 class="section-title">AI FEATURES</h3>
+      <div class="feature-grid">
+        <div class="feature-card" data-open="chat"><span>✦</span><h3>AI Chat</h3><p>যেকোনো প্রশ্নের উত্তর নিন।</p></div>
+        <div class="feature-card" data-open="coding"><span>⌘</span><h3>AI Coding</h3><p>নিজের প্রজেক্টের কোড তৈরি করুন।</p></div>
+        <div class="feature-card" data-open="scan"><span>▧</span><h3>Image Scan</h3><p>ছবি থেকে প্রশ্ন বুঝুন।</p></div>
+        <div class="feature-card" data-open="live"><span>◉</span><h3>Live Updates</h3><p>নতুন আপডেট দেখুন।</p></div>
+      </div>
+    </section>
+
+    <section class="page" id="chat">
+      <div class="panel">
+        <h3>✦ DEVIL AI CHAT</h3>
+        <p class="muted">আপনার প্রশ্ন লিখুন অথবা ভয়েস ব্যবহার করুন।</p>
+        <div id="chatMessages" class="chat-messages">
+          <div class="ai-message">স্বাগতম! আমি DEVIL AI। কী জানতে চান?</div>
+        </div>
+        <div id="selectedImage" class="selected-image hidden"></div>
+        <div class="chat-controls">
+          <input id="chatInput" placeholder="আপনার প্রশ্ন লিখুন..." autocomplete="off">
+          <button id="voiceBtn" title="Voice Input">🎤</button>
+          <button id="imageBtn" title="Image">＋</button>
+          <button id="sendBtn" class="send-btn">➤</button>
+        </div>
+        <input type="file" id="imageInput" accept="image/png,image/jpeg,image/webp" hidden>
+        <button id="clearChatBtn" class="secondary-btn">Clear Chat</button>
+      </div>
+    </section>
+
+    <section class="page" id="coding">
+      <div class="panel">
+        <h3>⌘ AI CODING STUDIO</h3>
+        <p class="muted">আপনার প্রয়োজনীয় কোড তৈরি করুন।</p>
+        <select id="codingLanguage">
+          <option value="HTML, CSS, JavaScript">HTML / CSS / JavaScript</option>
+          <option value="JavaScript">JavaScript</option>
+          <option value="Python">Python</option>
+          <option value="Java">Java</option>
+          <option value="C++">C++</option>
+        </select>
+        <textarea id="codingPrompt" placeholder="কী ধরনের কোড তৈরি করতে চান?" rows="5"></textarea>
+        <button id="generateCodeBtn" class="primary-btn">Generate Code ✦</button>
+        <pre id="codeResult"><code>আপনার কোড এখানে দেখা যাবে...</code></pre>
+        <button id="copyCodeBtn" class="secondary-btn">Copy Code</button>
+      </div>
+    </section>
+
+    <section class="page" id="scan">
+      <div class="panel">
+        <h3>▧ AI IMAGE SCANNER</h3>
+        <p class="muted">প্রশ্ন বা ছবির বিষয়বস্তু বুঝতে ছবি আপলোড করুন।</p>
+        <label class="upload-box" for="imageInput">
+          <span>＋</span>
+          <b>Upload Image</b>
+          <small>PNG, JPG, WEBP</small>
+        </label>
+        <div id="imagePreview"></div>
+        <button id="scanImageBtn" class="primary-btn">Analyze Image</button>
+        <div id="scanResult" class="result-box">ছবি বিশ্লেষণের ফলাফল এখানে আসবে।</div>
+      </div>
+    </section>
+
+    <section class="page" id="leaderboard">
+      <div class="panel">
+        <h3>♛ LEADERBOARD</h3>
+        <div id="leaderboardList">এখনো কোনো র‍্যাঙ্কিং পাওয়া যায়নি।</div>
+      </div>
+    </section>
+
+    <section class="page" id="live">
+      <div class="panel">
+        <h3>◉ LIVE UPDATES</h3>
+        <div id="liveUpdates">নতুন আপডেট এখানে দেখা যাবে।</div>
+      </div>
+    </section>
+
+    <section class="page" id="profile">
+      <div class="panel profile-panel">
+        <img id="profileAvatar" src="https://placehold.co/100x100" alt="Profile">
+        <h2 id="profileName">User</h2>
+        <p id="profileEmail">Google Account</p>
+        <div class="profile-details">
+          <p>Name: <b id="detailName">—</b></p>
+          <p>Email: <b id="detailEmail">—</b></p>
+        </div>
+        <button id="logoutBtn" class="danger-btn">Logout</button>
+      </div>
+    </section>
+
+    <footer>© 2026 DEVIL AI STUDY. All Rights Reserved.</footer>
+  </main>
+</div>
+
+<script type="module" src="supabase.js"></script>
+<script type="module" src="Script.js"></script>
+</body>
+</html>
